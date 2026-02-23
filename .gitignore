@@ -1,0 +1,58 @@
+# Environment
+.env
+.env.local
+
+# Data
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+.venv
+
+# Node
+node_modules/
+dist/
+build/
+*.log
+npm-debug.log*
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.docker/
+
+# Logs
+logs/
+*.log
+
+# Credentials & Secrets
+service-account.json
+*.pem
+*.key
+*.crt
+
+# Claude Code
+.claude/
+
+# Internal development documentation
+internal Docs/
+samples/

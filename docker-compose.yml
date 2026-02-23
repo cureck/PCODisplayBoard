@@ -1,0 +1,38 @@
+services:
+  backend:
+    build: ./backend
+    container_name: roster-backend
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/data
+      - ./backend/app:/app/app
+      - ./service-account.json:/app/service-account.json:ro
+    environment:
+      - DATABASE_PATH=/data/roster.db
+      - PHOTO_CACHE_DIR=/data/photos
+      - GDRIVE_SERVICE_ACCOUNT_FILE=/app/service-account.json
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  frontend:
+    build: ./frontend
+    container_name: roster-frontend
+    restart: unless-stopped
+    ports:
+      - "9059:80"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/nginx.conf:/etc/nginx/nginx.conf:ro
+
+volumes:
+  data:
+    driver: local
